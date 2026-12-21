@@ -29,9 +29,9 @@ const decisions = [
     before: "A conventional contact page.",
     after: "An oversized headline that fills the screen, with a full-width form waiting below the fold.",
   },
-  {
-    before: "Services were five cards on the landing page.",
-    after: "Each card now jumps to its own process on a full Services page.",
+    {
+    before: "Work lived only as a list on the landing page.",
+    after: "Work has its own page, and the landing page links to all of it.",
   },
   {
     before: "The hero title was crowded on phones.",
@@ -55,7 +55,7 @@ const motion = [
   ],
   [
     "Navigation",
-    "A dark curtain rises with the page name on every move between pages, and the Services heading stays pinned while its cards scroll.",
+        "A dark curtain rises with the page name on every move between pages, and a dot in the nav marks the page you are on.",
   ],
 ];
 

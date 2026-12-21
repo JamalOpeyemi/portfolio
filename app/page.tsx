@@ -1,7 +1,6 @@
 import Link from "next/link";
 import WorkList from "./components/WorkList";
 import StoryReveal from "./components/StoryReveal";
-import Services from "./components/Services";
 import ContactCTA from "./components/ContactCTA";
 import Hero from "./components/Hero";
 
@@ -30,8 +29,6 @@ export default function Home() {
         </p>
         <StoryReveal />
       </section>
-
-      <Services />
 
       <ContactCTA />
     </main>
