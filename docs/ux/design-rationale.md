@@ -1,0 +1,21 @@
+# Design rationale
+
+Written on 28 Dec 2026, after the site was built, from the Git history, Elijah's own words and the live site. Figma page: Design rationale. **[Your reason]** marks something only Elijah can answer.
+
+Brief, from the This Site case study: "say who I am through type, motion and restraint, and make it work on every screen."
+
+| Date (2026) | What changed | Why |
+|---|---|---|
+| 20 Oct | Bricolage Grotesque became Archivo | [Your reason] |
+| 21 Oct | A box kept for a portrait was removed from the Home opening, leaving only text | [Your reason] |
+| 21 Oct | A strip of moving text was added, then removed the same day | [Your reason] |
+| 26 Oct | Plain header name became the paint splash | "It just felt right." |
+| 26 Oct | Section numbers removed | "The structure is clear without counting." |
+| 29 Oct | Shorter job title on phones | "The hero title was crowded on phones." |
+| 25 Nov | Case studies took their own product's look | [Your reason] |
+| 21 Dec | Services page and section removed | [Your reason] |
+
+## What still needs work
+- The resume is only linked on Home, and case studies end without a contact link. Both fixes are designed.
+- Example text in the contact form is too faint.
+- User testing: [Did anyone test the site? What did they say?]
