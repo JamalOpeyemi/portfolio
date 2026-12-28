@@ -16,7 +16,6 @@ Written on 28 Dec 2026 from Elijah's own answers and the live site, after the si
 ## Proof
 - GoalGuide: users lost track during sign-up, so every onboarding screen got a progress indicator.
 - Elysian: small text was too faint, so it was darkened until comfortable to read.
-- Mimar Tech: dashboard priorities came from talking to an architect who uses a platform like it.
 - This site: animation switches off for visitors who prefer reduced motion.
 
 ## Voice

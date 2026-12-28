@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // These case studies were taken down. Old links go to the Work page.
+  async redirects() {
+    return ["parqos", "mimar-tech", "this-site"].map((slug) => ({
+      source: `/work/${slug}`,
+      destination: "/work",
+      permanent: false,
+    }));
+  },
   experimental: {
     agentFeedback: true,
   },
