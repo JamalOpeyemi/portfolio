@@ -44,7 +44,7 @@ export default function ContactCTA() {
           aria-label="Let's make something. Go to the contact page"
           className="block w-full whitespace-nowrap text-[length:calc((100vw_-_3rem)/7.2)] font-medium uppercase leading-[1] tracking-tighter focus-visible:outline-2 focus-visible:outline-accent md:text-[length:calc((100vw_-_8rem)/7.4)] md:leading-[0.9]"
         >
-          <span className="block pb-[0.05em]">Let's make</span>
+          <span className="block pb-[0.05em]">Let&apos;s make</span>
           <span className="block pb-[0.05em] text-right font-serif font-normal normal-case italic text-accent">
             something.
           </span>
