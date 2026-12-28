@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { resumeUrl } from "../data/links";
 import Logo from "./Logo";
 
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -73,16 +73,6 @@ export default function Header() {
                 </Link>
               </li>
             ))}
-            <li>
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
-              >
-                Resume ↗
-              </a>
-            </li>
           </ul>
         </nav>
 
@@ -135,20 +125,6 @@ export default function Header() {
                   </Link>
                 </li>
               ))}
-              <li className="border-b border-line">
-                <a
-                  href={resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between gap-4 py-6 text-5xl font-bold uppercase tracking-tight transition-colors hover:text-accent"
-                >
-                  Resume
-                  <span className="font-mono text-sm font-normal tracking-widest text-foreground/60">
-                    ↗ PDF
-                  </span>
-                </a>
-              </li>
             </ul>
           </motion.nav>
         )}

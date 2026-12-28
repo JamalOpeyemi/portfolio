@@ -11,6 +11,6 @@ Low-detail layouts of the live site, measured on 28 Dec 2026 and drawn after the
 
 Projects appear as "Project 1" to "Project 5", and no client screens are shown.
 
-## Proposed changes, designs approved by Elijah on 28 Dec 2026, not built yet
-1. **Resume in the menu**, on desktop and in the phone menu. Today the resume is only linked from the Home hero.
+## Proposed changes, approved by Elijah, built and live on 28 Dec 2026
+1. **Resume in the menu**, on desktop and in the phone menu. Replaced the same day at Elijah's request: the menu is now Home, Work, About, Contact, for balance. Original reason for the proposal: Today the resume is only linked from the Home hero.
 2. **A better case study ending**: a short line, a Resume button (filled) and a Contact button (outlined) after Next project. Elijah writes the line.
