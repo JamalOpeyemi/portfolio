@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import { projects } from "../../data/projects";
+import CaseEnding from "../../components/CaseEnding";
 import { Reveal, Frame, NaturalFrame, Eyebrow, Heading, Flow } from "../../components/CaseKit";
 
 // ParqOS's interface font, used for the product-styled part of the page
@@ -25,7 +26,6 @@ const focus = [
 
 export default function ParqOSPage() {
   const index = projects.findIndex((p) => p.slug === "parqos");
-  const project = projects[index];
   const next = projects[(index + 1) % projects.length];
 
   return (
@@ -227,6 +227,8 @@ export default function ParqOSPage() {
           {next.title} →
         </Link>
       </section>
+
+      <CaseEnding />
     </main>
   );
 }

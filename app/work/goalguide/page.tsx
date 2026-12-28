@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import { projects } from "../../data/projects";
+import CaseEnding from "../../components/CaseEnding";
 import { AddMoneyDemo, Chapter, Phone, Reveal, StoryProvider, StoryRail } from "./Story";
 import { GG } from "./tokens";
 
@@ -925,6 +926,8 @@ export default function GoalGuidePage() {
           {next.title} →
         </Link>
       </section>
+
+      <CaseEnding />
     </main>
   );
 }

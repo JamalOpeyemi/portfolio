@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Inter, Oxanium } from "next/font/google";
 import { projects } from "../../data/projects";
+import CaseEnding from "../../components/CaseEnding";
 
 // Mimar's own fonts, loaded on this page only
 const oxanium = Oxanium({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-oxanium", display: "swap" });
@@ -347,6 +348,8 @@ export default function MimarTechPage() {
           {next.title} →
         </Link>
       </section>
+
+      <CaseEnding />
     </main>
   );
 }

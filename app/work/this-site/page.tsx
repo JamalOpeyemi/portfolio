@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "../../data/projects";
+import CaseEnding from "../../components/CaseEnding";
 import { PhonePreview } from "../../components/SitePreviews";
 
 export const metadata: Metadata = {
@@ -295,6 +296,8 @@ export default function ThisSitePage() {
           {next.title} →
         </Link>
       </section>
+
+      <CaseEnding />
     </main>
   );
 }

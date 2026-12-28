@@ -2,9 +2,8 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import HeroHeadline from "./HeroHeadline";
+import { resumeUrl } from "../data/links";
 
-// PLACEHOLDER: paste your real resume link here
-const resumeUrl = "/elijah-opeyemi-cv.pdf";
 const intro =
   "Somewhere between human behaviour, thoughtful design, and technology — that’s where my work begins.";
 
