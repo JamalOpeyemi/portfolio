@@ -17,7 +17,7 @@ The reason behind it, in Elijah's words (28 Dec 2026, spelling tidied): "It is m
 | 25 Nov | Case studies took their own product's look | A personal choice, see above |
 | 21 Dec | Services page and section removed | A personal choice, see above |
 
-## What still needs work
-- The resume is only linked on Home, and case studies end without a contact link. Both fixes are designed.
-- Example text in the contact form is too faint.
+## What the review found
+- Fixed 28 Dec 2026: the resume was only linked on Home, and case studies ended without a contact link.
+- Fixed 28 Dec 2026: example text in the contact form was too faint.
 - User testing: [Did anyone test the site? What did they say?]
