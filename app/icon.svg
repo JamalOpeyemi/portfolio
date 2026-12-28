@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#0b0b0c"/>
-  <!-- The letter E, drawn as shapes so it looks the same everywhere -->
-  <rect x="10" y="8" width="4" height="16" fill="#ff4d1f"/>
-  <rect x="10" y="8" width="13" height="4" fill="#ff4d1f"/>
-  <rect x="10" y="14" width="10" height="4" fill="#ff4d1f"/>
-  <rect x="10" y="20" width="13" height="4" fill="#ff4d1f"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30.7 -98.3 128 128" role="img" aria-label="Elijah Opeyemi mark"><path fill="#ff4d1f" d="M86.3 -34.3C86.34 -24.22 86.06 -17.42 83.86 -8.48C81.66 0.46 80.77 10.31 74.09 15.34C67.4 20.38 56.24 18.3 46.74 19.5C37.23 20.69 30.85 22.7 21.27 21.98C11.69 21.26 0.13 21.36 -6.48 15.49C-13.09 9.62 -12.36 -1.3 -15.45 -10.63C-18.55 -19.97 -22.84 -25.63 -23.66 -36.36C-24.49 -47.09 -25.36 -61.42 -20.05 -70.25C-14.75 -79.07 -3.64 -81.8 5.8 -85.4C15.24 -88.99 22.3 -88.73 32.37 -90.22C42.44 -91.71 52.51 -98.31 61.74 -93.68C70.97 -89.05 79.22 -75.19 83.64 -64.51C88.06 -53.82 86.26 -44.38 86.3 -34.3Z"/><path fill="#0b0b0c" d="M7.62 0V-68.64H62.43V-56.37H22.6V-41.08H57.81V-28.96H22.6V-12.27H63.05V0Z"/></svg>
