@@ -18,15 +18,22 @@ export default function PageTransition() {
   const reduceMotion = useReducedMotion();
   const controls = useAnimation();
   const busy = useRef(false);
+  const safety = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const run = useRef(0); // counts page changes, so an old one can't disturb a new one
   const [label, setLabel] = useState("");
 
   // Slide the curtain away (called once the new page is ready)
   async function reveal() {
+    // Cancel the safety net, or it would interrupt the next page change
+    clearTimeout(safety.current);
     if (!busy.current) return;
+    const id = run.current;
     await new Promise((r) => setTimeout(r, 350));
-    await controls.start({ y: "-100%", transition: { duration: 0.7, ease } });
-    controls.set({ y: "100%" });
+    if (run.current !== id) return;
+    // The new page starts to show here, so links work again from this point
     busy.current = false;
+    await controls.start({ y: "-100%", transition: { duration: 0.7, ease } });
+    if (run.current === id) controls.set({ y: "100%" });
   }
 
   // New page arrived: reveal it
@@ -56,13 +63,14 @@ export default function PageTransition() {
 
       e.preventDefault();
       busy.current = true;
+      run.current += 1;
       setLabel(labelFor(url.pathname));
 
       await controls.start({ y: 0, transition: { duration: 0.6, ease } });
       router.push(url.pathname + url.search + url.hash);
 
       // Safety net: never leave the curtain stuck
-      setTimeout(() => reveal(), 3000);
+      safety.current = setTimeout(() => reveal(), 3000);
     }
 
     document.addEventListener("click", onClick, true);
