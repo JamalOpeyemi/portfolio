@@ -6,15 +6,15 @@ import Image from "next/image";
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "framer-motion";
 import { projects } from "../data/projects";
 import FlipText from "./FlipText";
+import { useSafeReducedMotion } from "./useSafeReducedMotion";
 
 export default function WorkList() {
   const [active, setActive] = useState<number | null>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSafeReducedMotion();
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -48,7 +48,7 @@ export default function WorkList() {
             <Link
               href={`/work/${project.slug}`}
               onMouseEnter={(e) => handleEnter(e, i)}
-              className="group grid grid-cols-[3rem_1fr] items-baseline gap-x-4 py-8 focus-visible:outline-2 focus-visible:outline-accent md:grid-cols-[5rem_1fr_18rem_6rem]"
+              className="group grid grid-cols-[3rem_1fr] items-baseline gap-x-4 py-8 focus-visible:outline-2 focus-visible:outline-accent md:grid-cols-[5rem_1fr_6rem] lg:grid-cols-[5rem_1fr_18rem_6rem]"
             >
               <span className="font-mono text-sm text-foreground/50">
                 {project.id}
@@ -56,7 +56,7 @@ export default function WorkList() {
               <span className="text-5xl font-bold tracking-tight transition-all duration-300 group-hover:translate-x-4 group-hover:text-accent md:text-7xl">
                 <FlipText text={project.title} />
               </span>
-              <span className="hidden font-mono text-xs uppercase tracking-widest text-foreground/60 md:block">
+              <span className="hidden font-mono text-xs uppercase tracking-widest text-foreground/60 lg:block">
                 {project.type}
               </span>
               <span className="hidden text-right font-mono text-xs uppercase tracking-widest text-foreground/60 md:block">
@@ -92,7 +92,6 @@ export default function WorkList() {
                   src={project.image}
                   alt=""
                   fill
-                  unoptimized
                   sizes="288px"
                   className="object-cover object-top"
                 />

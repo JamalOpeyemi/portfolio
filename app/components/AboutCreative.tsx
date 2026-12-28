@@ -3,14 +3,14 @@
 import { useRef } from "react";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
+import { useSafeReducedMotion } from "./useSafeReducedMotion";
 
 export default function AboutCreative() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSafeReducedMotion();
 
   // 0 when the headline enters the lower part of the screen, 1 when it reaches the upper part
   const { scrollYProgress } = useScroll({

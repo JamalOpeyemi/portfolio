@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { resumeUrl } from "../data/links";
+import Logo from "./Logo";
 
 
 const links = [
@@ -46,34 +48,9 @@ export default function Header() {
           href="/"
           onClick={() => setOpen(false)}
           aria-label="Elijah, home"
-          className="flex items-center text-xl font-bold uppercase tracking-tight focus-visible:outline-2 focus-visible:outline-accent md:text-2xl"
+          className="flex items-center focus-visible:outline-2 focus-visible:outline-accent"
         >
-          <span className="relative inline-block px-[0.04em]">
-            {/* The splash. Sized in em, so it scales with the text. */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 44 48"
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[2.3em] w-[1.6em] -translate-x-1/2 -translate-y-[46%] overflow-visible"
-            >
-              {/* Main blob */}
-              <path
-                d="M20 3 C26 1 33 5 35 11 C38 15 37 21 34 25 C35 30 31 34 27 33 C26 37 22 39 20 35 C17 39 12 38 12 33 C7 33 3 28 5 23 C1 18 4 11 9 9 C11 4 16 4 20 3 Z"
-                fill="#ff4d1f"
-              />
-              {/* Drip */}
-              <path
-                d="M21 32 L21 42 A1.7 1.7 0 0 0 24.4 42 L24.4 32 Z"
-                fill="#ff4d1f"
-              />
-              {/* Specks */}
-              <circle cx="7" cy="5" r="1.6" fill="#ff4d1f" />
-              <circle cx="39" cy="30" r="1.3" fill="#ff4d1f" />
-              <circle cx="33" cy="3" r="1" fill="#ff4d1f" />
-              <circle cx="4" cy="36" r="1.1" fill="#ff4d1f" />
-            </svg>
-            <span className="relative text-background">E</span>
-          </span>
-          <span>LIJAH</span>
+          <Logo className="-ml-2 h-[34px] w-auto md:-ml-2.5 md:h-10" />
         </Link>
 
         {/* Desktop navigation */}
@@ -96,6 +73,16 @@ export default function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                Resume ↗
+              </a>
+            </li>
           </ul>
         </nav>
 
@@ -148,6 +135,20 @@ export default function Header() {
                   </Link>
                 </li>
               ))}
+              <li className="border-b border-line">
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between gap-4 py-6 text-5xl font-bold uppercase tracking-tight transition-colors hover:text-accent"
+                >
+                  Resume
+                  <span className="font-mono text-sm font-normal tracking-widest text-foreground/60">
+                    ↗ PDF
+                  </span>
+                </a>
+              </li>
             </ul>
           </motion.nav>
         )}

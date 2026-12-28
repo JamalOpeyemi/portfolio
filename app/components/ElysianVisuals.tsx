@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { useSafeReducedMotion } from "./useSafeReducedMotion";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
@@ -211,15 +212,11 @@ export function JourneyMap() {
 function CountUp({ to }: { to: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const [n, setN] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setN(to);
-      return;
-    }
+    if (!inView || reduce) return;
     const controls = animate(0, to, {
       duration: 1.6,
       ease,
@@ -230,7 +227,7 @@ function CountUp({ to }: { to: number }) {
 
   return (
     <span ref={ref}>
-      <span aria-hidden="true">{n}</span>
+      <span aria-hidden="true">{reduce ? to : n}</span>
       <span className="sr-only">{to}</span>
     </span>
   );

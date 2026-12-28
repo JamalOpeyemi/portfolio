@@ -19,6 +19,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useSafeReducedMotion } from "../../components/useSafeReducedMotion";
 
 import { CHAPTERS, GG } from "./tokens";
 
@@ -282,8 +283,10 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export function AddMoneyDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-20% 0px" });
-  const reduce = useReducedMotion();
-  const [phase, setPhase] = useState<Phase>("idle");
+  const reduce = useSafeReducedMotion();
+  const [livePhase, setPhase] = useState<Phase>("idle");
+  // Reduced motion: skip the loop and show the finished state
+  const phase: Phase = reduce ? "added" : livePhase;
   const [run, setRun] = useState(0);
   const amount = useMotionValue(1240);
   const progress = useTransform(amount, (a) => a / GOAL);
@@ -293,7 +296,6 @@ export function AddMoneyDemo() {
   useEffect(() => {
     if (reduce) {
       amount.set(1290);
-      setPhase("added");
       return;
     }
     if (!inView) return;

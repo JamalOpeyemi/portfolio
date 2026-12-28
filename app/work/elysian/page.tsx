@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import Link from "next/link";
 import { projects } from "../../data/projects";
-import { Reveal, Frame, Eyebrow, Heading } from "../../components/CaseKit";
+import CaseEnding from "../../components/CaseEnding";
+import { Reveal, Eyebrow, Heading } from "../../components/CaseKit";
 import Walkthrough, { type WalkthroughStep } from "../../components/Walkthrough";
 import {
   ProblemCard,
@@ -366,6 +367,8 @@ export default function ElysianPage() {
           {next.title} →
         </Link>
       </section>
+
+      <CaseEnding />
     </main>
   );
 }

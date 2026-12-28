@@ -11,7 +11,7 @@ const labelClass =
   "mb-3 block font-mono text-xs uppercase tracking-widest text-foreground/50";
 
 const fieldClass =
-  "w-full border-b border-line bg-transparent pb-4 text-2xl font-medium tracking-tight text-foreground placeholder:text-foreground/25 transition-colors duration-300 focus:border-foreground focus:outline-none md:text-4xl";
+  "w-full border-b border-line bg-transparent pb-4 text-2xl font-medium tracking-tight text-foreground placeholder:text-foreground/50 transition-colors duration-300 focus:border-foreground focus:outline-none md:text-4xl";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");

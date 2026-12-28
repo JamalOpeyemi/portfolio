@@ -1,8 +1,12 @@
 import { ImageResponse } from "next/og";
+import { logoFullName } from "./data/logoFullName";
 
 export const alt = "Elijah Opeyemi, UI/UX Designer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+// The logo as an image address the share image can draw
+const logo = `data:image/svg+xml;base64,${Buffer.from(logoFullName).toString("base64")}`;
 
 export default function Image() {
   return new ImageResponse(
@@ -20,49 +24,14 @@ export default function Image() {
           fontFamily: "sans-serif",
         }}
       >
-        {/* Top: E mark + label */}
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 14,
-              background: "#151516",
-              border: "2px solid #2a2a2c",
-              color: "#ff4d1f",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 40,
-              fontWeight: 700,
-            }}
-          >
-            E
-          </div>
-          <div
-            style={{
-              marginLeft: 24,
-              fontSize: 24,
-              letterSpacing: 4,
-              color: "#9a9893",
-            }}
-          >
-            PORTFOLIO
-          </div>
+        {/* Top: label */}
+        <div style={{ display: "flex", fontSize: 24, letterSpacing: 4, color: "#9a9893" }}>
+          PORTFOLIO
         </div>
 
-        {/* Middle: name */}
-        <div
-          style={{
-            display: "flex",
-            fontSize: 132,
-            fontWeight: 700,
-            lineHeight: 1,
-            letterSpacing: -4,
-          }}
-        >
-          ELIJAH OPEYEMI
-        </div>
+        {/* Middle: the full name logo */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logo} width={1040} height={194} alt="" />
 
         {/* Bottom: role (PLACEHOLDER, change when you decide your label) */}
         <div style={{ display: "flex", alignItems: "center" }}>

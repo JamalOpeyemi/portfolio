@@ -62,11 +62,20 @@ export default function RootLayout({
       className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}
     >
             <body className="antialiased">
+        {/* Hidden until focused: lets keyboard users jump past the menu */}
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-foreground focus:px-6 focus:py-3 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-background"
+        >
+          Skip to content
+        </a>
         <PageTransition />
         <ScrollReveal />
         <Header />
         <CustomCursor />
-        {children}
+        <div id="content" tabIndex={-1} className="outline-none">
+          {children}
+        </div>
       </body>
     </html>
   );

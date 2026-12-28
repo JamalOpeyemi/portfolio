@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "../../data/projects";
+import CaseEnding from "../../components/CaseEnding";
 import { Annotated, Chapter, Compare, Insights, Visual } from "../../components/CaseBlocks";
 
 
@@ -131,6 +132,8 @@ export default async function CaseStudyPage({
           {next.title} →
         </Link>
       </section>
+
+      <CaseEnding />
     </main>
   );
 }
