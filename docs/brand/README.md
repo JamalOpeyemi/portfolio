@@ -6,7 +6,7 @@ Documented from the built site, not created before it. The design source is the 
 - Main mark: the paint splash E. Files are in `logo/`.
 - Use `mark-small.svg` at 48px and below, `mark.svg` above that.
 - The E is always ink on orange, never paper on orange.
-- The live site still uses the older header splash, tab icon and share image. Swapping them is a later step.
+- Live on the site since 28 Dec 2026: header, tab icon and share image.
 
 ## Colour
 | Name | Token | Hex | Use |

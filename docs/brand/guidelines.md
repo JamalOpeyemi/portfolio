@@ -3,7 +3,7 @@
 Written on 28 Dec 2026, after the site was built. Figma page: Brand guidelines. Details: [README](README.md), [strategy](strategy.md), [moodboard](moodboard.md), [mockups](mockups.md).
 
 ## Logo
-- Elijah: everyday logo, for the website header and email signature. (The live header still uses the older version.)
+- Elijah: everyday logo, for the website header and email signature.
 - Full name: where people may not know the name yet.
 - Mark: small or square spaces.
 - Clear space: a quarter of the logo's height on every side.
