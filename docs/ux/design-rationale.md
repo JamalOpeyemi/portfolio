@@ -18,6 +18,7 @@ The reason behind it, in Elijah's words (28 Dec 2026, spelling tidied): "It is m
 | 21 Dec | Services page and section removed | A personal choice, see above |
 
 ## What the review found
-- Fixed 28 Dec 2026: the resume was only linked on Home, and case studies ended without a contact link.
+- Fixed 28 Dec 2026: the resume was only linked on Home, and case studies ended without a contact link. Every case study now ends with both.
+- 28 Dec 2026: the menu became Home, Work, About, Contact. Elijah's reason: "That is a balance."
 - Fixed 28 Dec 2026: example text in the contact form was too faint.
 - User testing: [Did anyone test the site? What did they say?]
