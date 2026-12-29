@@ -129,6 +129,21 @@ html.has-custom-cursor * {
   color: #f5f0e8;
 }
 
+/* The opening photo settles slowly into place */
+@keyframes ely-settle {
+  from {
+    transform: scale(1.07);
+  }
+}
+.ely-settle {
+  animation: ely-settle 3.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ely-settle {
+    animation: none;
+  }
+}
+
 /* ALLXPR has no brand colour, only light */
 .theme-allxpr {
   --background: #0a0a0b;

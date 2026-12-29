@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { SlowPhoto } from "./Soft";
 
 const TYPES = [
   { name: "Diffuser", file: "scent-kemi", alt: "Kemi as a reed diffuser, among purple flowers." },
@@ -32,7 +33,7 @@ export default function TypeChoice({ children }: { children: React.ReactNode }) 
           ))}
         </div>
       </div>
-      <div className="relative aspect-[2/3] overflow-hidden md:aspect-auto md:h-[calc(100svh-4rem)]">
+      <SlowPhoto className="aspect-[2/3] md:aspect-auto md:h-[calc(100svh-4rem)]">
         {TYPES.map((t, i) => (
           <Image
             key={t.name}
@@ -40,12 +41,12 @@ export default function TypeChoice({ children }: { children: React.ReactNode }) 
             alt={i === picked ? t.alt : ""}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
-            className={`object-cover transition-opacity duration-[1300ms] ease-[cubic-bezier(0.6,0,0.15,1)] motion-reduce:transition-none ${
+            className={`object-cover transition-opacity duration-[1600ms] ease-[cubic-bezier(0.6,0,0.15,1)] motion-reduce:transition-none ${
               i === 0 || i === picked ? "opacity-100" : "opacity-0"
             }`}
           />
         ))}
-      </div>
+      </SlowPhoto>
     </div>
   );
 }

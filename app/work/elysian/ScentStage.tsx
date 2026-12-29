@@ -10,9 +10,9 @@ import { part, seen, soft, useStage } from "./useStage";
 const DIR = "/work/elysian";
 
 // SPEED SETTING: how much scrolling the moment takes. Bigger number = slower.
-const LENGTH = "h-[640svh]";
+const LENGTH = "h-[820svh]";
 // SPEED SETTING: how slowly one scent becomes the next. Bigger = slower.
-const EASE = 0.07;
+const EASE = 0.085;
 
 // The words are the store's own. "at" is the point in the scroll (0 to 1).
 const SCENTS = [
@@ -36,7 +36,10 @@ export default function ScentStage() {
       const next = SCENTS[i + 1];
       const go = next ? soft(part(p, next.at - EASE, next.at + EASE)) : 0;
       wall = wall.map((v, c) => v + (s.wall[c] - v) * come);
-      (rooms.current!.children[i] as HTMLElement).style.opacity = seen(come);
+      const room = rooms.current!.children[i] as HTMLElement;
+      room.style.opacity = seen(come);
+      // The whole room leans in very slightly from start to end, together
+      room.style.transform = `scale(${1 + p * 0.06})`;
       const el = words.current!.children[i] as HTMLElement;
       el.style.opacity = seen(part(come, 0.5, 1) * (1 - part(go, 0, 0.5)));
       el.style.transform = `translateY(${(1 - come) * 40 - go * 40}px)`;
@@ -66,7 +69,7 @@ export default function ScentStage() {
         >
           <div ref={rooms} className="relative min-h-0 flex-1 md:flex-none md:basis-1/2">
             {SCENTS.map((s) => (
-              <div key={s.name} className="absolute inset-0 will-change-[opacity]">
+              <div key={s.name} className="absolute inset-0 origin-[50%_70%] will-change-[opacity,transform]">
                 <Room file={s.file} />
               </div>
             ))}

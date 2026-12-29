@@ -7,6 +7,7 @@ import CaseEnding from "../../components/CaseEnding";
 import PlanStage from "./PlanStage";
 import Reeds from "./Reeds";
 import ScentStage from "./ScentStage";
+import { SlowPhoto, Soft } from "./Soft";
 import TypeChoice from "./TypeChoice";
 
 // Elysian's own brand fonts, used for the product-styled part of the page
@@ -53,7 +54,7 @@ export default function ElysianPage() {
             fill
             preload
             sizes="(min-width: 768px) 1px, 100vw"
-            className="object-cover object-[45%_50%] md:hidden"
+            className="object-cover object-[45%_50%] ely-settle md:hidden"
           />
           <Image
             src={`${DIR}/open.webp`}
@@ -61,7 +62,7 @@ export default function ElysianPage() {
             fill
             preload
             sizes="(min-width: 768px) 100vw, 1px"
-            className="hidden object-cover object-[70%_50%] md:block"
+            className="hidden object-cover object-[70%_50%] ely-settle md:block"
           />
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(30_17_6/0.88),rgb(30_17_6/0.62)_38%,rgb(30_17_6/0.05)_66%,rgb(30_17_6/0.45))] md:bg-[linear-gradient(to_right,rgb(30_17_6/0.8),rgb(30_17_6/0.5)_45%,rgb(30_17_6/0)_72%)]" />
           <Link
@@ -122,8 +123,10 @@ export default function ElysianPage() {
           <ol className="mt-20 px-6 md:mt-32 md:px-16">
             {journey.map((j) => (
               <li key={j.step} className="mt-14 md:mt-20">
+                <Soft>
                 <p className="text-base text-[#e0a183] md:text-xl">{j.feels}</p>
                 <p className={`mt-1 max-w-[15ch] font-serif leading-[1.05] md:max-w-none ${j.size}`}>{j.step}</p>
+                </Soft>
               </li>
             ))}
           </ol>
@@ -131,9 +134,11 @@ export default function ElysianPage() {
 
         {/* The question everything answers */}
         <div className="flex min-h-[80svh] items-center py-28 md:py-44">
-          <h2 className="px-6 text-[3.1rem] leading-[1.04] md:max-w-[17ch] md:px-16 md:text-[7.4vw] md:leading-none">
-            How might buying feel so easy that nobody leaves <em>halfway?</em>
-          </h2>
+          <Soft className="px-6 md:px-16">
+            <h2 className="text-[3.1rem] leading-[1.04] md:max-w-[17ch] md:text-[7.4vw] md:leading-none">
+              How might buying feel so easy that nobody leaves <em>halfway?</em>
+            </h2>
+          </Soft>
         </div>
 
         {/* Sitemap and user flow */}
@@ -171,14 +176,16 @@ export default function ElysianPage() {
             It also sorted scents by mood. The founder already had three collections of their own,
             so the store follows those.
           </Words>
-          <Image
-            src={`${DIR}/first-design.webp`}
-            alt="The first home page design: a lit candle and a reed diffuser on a wooden table, under the words Set the mood."
-            width={1200}
-            height={800}
-            sizes="100vw"
-            className="mt-14 w-full md:mt-24"
-          />
+          <SlowPhoto className="mt-14 aspect-[3/2] md:mt-24">
+            <Image
+              src={`${DIR}/first-design.webp`}
+              alt="The first home page design: a lit candle and a reed diffuser on a wooden table, under the words Set the mood."
+              width={1200}
+              height={800}
+              sizes="100vw"
+              className="w-full"
+            />
+          </SlowPhoto>
         </div>
 
         {/* One bottle, five scents */}
@@ -257,7 +264,7 @@ export default function ElysianPage() {
 /* One step of the story: a big line and a few words */
 function Words({ title, children, small }: { title: string; children?: React.ReactNode; small?: boolean }) {
   return (
-    <div className="px-6 md:px-16">
+    <Soft className="px-6 md:px-16">
       <h2
         className={`max-w-[15ch] text-balance text-[2.9rem] leading-[1.02] ${small ? "md:text-[5vw]" : "md:text-[6.4vw]"}`}
       >
@@ -266,7 +273,7 @@ function Words({ title, children, small }: { title: string; children?: React.Rea
       {children && (
         <p className="mt-6 max-w-2xl text-lg leading-relaxed md:mt-8 md:text-2xl md:leading-snug">{children}</p>
       )}
-    </div>
+    </Soft>
   );
 }
 
@@ -285,14 +292,14 @@ function Persona({
 }) {
   return (
     <div className={`flex min-h-[86svh] flex-col justify-between gap-16 px-6 py-12 md:px-16 md:py-16 ${className}`}>
-      <div>
+      <Soft>
         <h3 className="whitespace-nowrap text-[19vw] leading-none md:text-[8.6vw]">{name}</h3>
         <p className="mt-4 text-lg md:text-2xl">{who}</p>
-      </div>
-      <div className="max-w-xl">
+      </Soft>
+      <Soft className="max-w-xl">
         <p className="text-lg leading-relaxed md:text-2xl md:leading-snug">{wants}</p>
         <p className="mt-8 font-serif text-[2rem] leading-[1.1] md:text-[2.9vw]">{stops}</p>
-      </div>
+      </Soft>
     </div>
   );
 }
@@ -307,12 +314,12 @@ function Flow() {
 
 function Gold({ name, colour }: { name: string; colour: string }) {
   return (
-    <div>
+    <Soft>
       <p className="text-lg md:text-2xl">{name}</p>
       <p className="mt-3 font-serif text-[2.7rem] leading-[1.08] md:text-[4.6vw]" style={{ color: colour }}>
         Where your signature begins.
       </p>
-    </div>
+    </Soft>
   );
 }
 
@@ -321,7 +328,7 @@ function Score({ value, page }: { value: string; page: string }) {
     <div className="flex flex-col-reverse">
       <dt className="mt-2 text-lg md:text-2xl">{page}</dt>
       <dd className="font-serif text-[58vw] leading-[0.8] tracking-[-0.05em] [font-variant-numeric:lining-nums] md:text-[31vw]">
-        {value}
+        <Soft>{value}</Soft>
       </dd>
     </div>
   );
