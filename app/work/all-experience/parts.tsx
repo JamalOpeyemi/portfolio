@@ -12,7 +12,9 @@ import {
 import { useSafeReducedMotion } from "../../components/useSafeReducedMotion";
 
 const DIR = "/work/all-experience";
-const smooth = { stiffness: 140, damping: 30, mass: 0.6 };
+// SPEED SETTING: how softly things follow your scroll. Lower stiffness = softer.
+const smooth = { stiffness: 75, damping: 20, mass: 0.6 };
+const soft = (x: number) => x * x * x * (x * (6 * x - 15) + 10);
 
 /* ---------- The name: ALL EXPERIENCE closes up into ALLXPR ---------- */
 
@@ -22,7 +24,7 @@ const KEEP = new Set([0, 1, 2, 5, 6, 8]); // A L L · X P · R
 export function NameCollapse({ font }: { font: string }) {
   const reduce = useSafeReducedMotion();
   const line = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: line, offset: ["start 0.85", "center 0.42"] });
+  const { scrollYProgress } = useScroll({ target: line, offset: ["start 0.92", "center 0.34"] });
   const progress = useSpring(scrollYProgress, smooth);
 
   function place(value: number) {
@@ -32,9 +34,9 @@ export function NameCollapse({ font }: { font: string }) {
     const kept = spans.filter((_, i) => KEEP.has(i));
     const total = kept.reduce((sum, s) => sum + s.offsetWidth, 0);
     const scale = Math.min(el.clientWidth / total, 2.4);
-    const t = Math.min(1, Math.max(0, (value - 0.3) / 0.6));
-    const k = t * t * (3 - 2 * t);
-    const gone = Math.min(1, Math.max(0, value / 0.45));
+    const t = Math.min(1, Math.max(0, (value - 0.2) / 0.75));
+    const k = soft(t);
+    const gone = soft(Math.min(1, Math.max(0, value / 0.6)));
     let x = (el.clientWidth - total * scale) / 2;
     spans.forEach((s, i) => {
       if (!KEEP.has(i)) {
@@ -99,10 +101,10 @@ function Band({ name, hex, note, stays }: (typeof colours)[number]) {
   const ref = useRef<HTMLLIElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: stays ? ["start 1", "center 0.72"] : ["center 0.58", "center 0.3"],
+    offset: stays ? ["start 1", "center 0.62"] : ["center 0.64", "center 0.24"],
   });
   const progress = useSpring(scrollYProgress, smooth);
-  const light = useTransform(progress, [0, 1], stays ? [0, 1] : [1, 0]);
+  const light = useTransform(progress, [0, 1], stays ? [0, 1] : [1, 0], { ease: soft });
   const words = (
     <span className="flex h-full items-center justify-between gap-6 px-6 md:px-16">
       <span className="text-[clamp(2.25rem,12vw,3rem)] font-medium uppercase leading-none tracking-tighter md:text-9xl">
