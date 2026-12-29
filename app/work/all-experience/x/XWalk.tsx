@@ -14,7 +14,9 @@ import type { View } from "./x-paint";
 const DIR = "/work/all-experience";
 
 // SPEED SETTING: how much scrolling the walk takes. Bigger number = slower.
-const LENGTH = "h-[420svh]";
+const LENGTH = "h-[580svh]";
+// SPEED SETTING: how softly everything follows your scroll, in seconds.
+const FOLLOW = 0.2;
 
 // Where the empty box sits inside each wireframe, as a share of its height
 const BOX = {
@@ -24,7 +26,7 @@ const BOX = {
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const part = (u: number, a: number, b: number) => clamp((u - a) / (b - a));
-const soft = (x: number) => x * x * (3 - 2 * x);
+const soft = (x: number) => x * x * x * (x * (6 * x - 15) + 10);
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 
 const REST = 190; // camera distance when the X is at rest
@@ -131,9 +133,10 @@ export default function XWalk() {
     function show() {
       // Until the X is ready, the wireframe simply stays
       const lit = drawn ? 1 : 0;
-      box.current!.style.opacity = String(1 - lit * soft(part(p, 0.08, 0.18)));
-      paper.current!.style.opacity = String(1 - lit * soft(part(p, 0.26, 0.38)));
-      done.current!.style.opacity = String(soft(part(p, 0.93, 0.965)));
+      box.current!.style.opacity = String(1 - lit * soft(part(p, 0.05, 0.19)));
+      paper.current!.style.opacity = String(1 - lit * soft(part(p, 0.23, 0.4)));
+      // Never quite zero: the browser then prepares it before it is needed
+      done.current!.style.opacity = String(Math.max(0.001, soft(part(p, 0.93, 0.985))));
       if (worker) worker.postMessage(view());
     }
 
@@ -148,7 +151,7 @@ export default function XWalk() {
       const step = before ? Math.min(0.05, (now - before) / 1000) : 1 / 60;
       const to = goal();
       const was = p;
-      p = Math.abs(to - p) < 0.0004 ? to : p + (to - p) * (1 - Math.exp(-step / 0.1));
+      p = Math.abs(to - p) < 0.0004 ? to : p + (to - p) * (1 - Math.exp(-step / FOLLOW));
       if (p !== was) show();
       if (p !== to) {
         before = now;
@@ -160,6 +163,11 @@ export default function XWalk() {
     };
 
     async function begin() {
+      // Unpack the finished page early, so it never arrives late
+      done.current!.querySelectorAll("img").forEach((img) => {
+        img.loading = "eager";
+        img.decode().catch(() => {});
+      });
       canvas = document.createElement("canvas");
       canvas.className = "absolute inset-0 h-full w-full";
       if (!("transferControlToOffscreen" in canvas) || !window.Worker) return setFlat(true);
@@ -271,7 +279,7 @@ export default function XWalk() {
             >
               <Wire className="top-[-16.7%] h-[193.1%] md:top-[-19.47%] md:h-[199.1%]" />
             </div>
-            <div ref={done} className="absolute inset-0 opacity-0">
+            <div ref={done} className="absolute inset-0 opacity-0 will-change-[opacity]">
               <Both name="home" />
             </div>
           </div>
