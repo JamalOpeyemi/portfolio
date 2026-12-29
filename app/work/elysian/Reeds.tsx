@@ -19,7 +19,7 @@ export default function Reeds() {
   const box = useRef<HTMLDivElement>(null);
   const still = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({ target: box, offset: ["start 0.8", "end 0.95"] });
-  const p = useSpring(scrollYProgress, { stiffness: 75, damping: 20, mass: 0.6 });
+  const p = useSpring(scrollYProgress, { stiffness: 55, damping: 20, mass: 0.8 });
 
   return (
     <div ref={box}>

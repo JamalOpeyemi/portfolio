@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from "react";
 
 // SPEED SETTING: how softly everything follows your scroll, in seconds.
-const FOLLOW = 0.2;
+const FOLLOW = 0.28;
 
 export const clamp = (v: number) => Math.min(1, Math.max(0, v));
 export const part = (u: number, a: number, b: number) => clamp((u - a) / (b - a));

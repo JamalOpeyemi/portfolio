@@ -10,7 +10,7 @@ import { part, seen, soft, useStage } from "./useStage";
 const DIR = "/work/elysian";
 
 // SPEED SETTING: how much scrolling the moment takes. Bigger number = slower.
-const LENGTH = "h-[560svh]";
+const LENGTH = "h-[700svh]";
 
 // Where each part of the home page starts, on a page 390 wide and 3000 tall
 const PARTS = [
@@ -46,9 +46,9 @@ export default function PlanStage() {
     const at = ((pan + k * h) / w) * 390;
     PARTS.forEach((item, i) => {
       const el = words.current!.children[i] as HTMLElement;
-      const come = i === 0 ? 1 : soft(part(at, item.from - 40, item.from + 260));
+      const come = i === 0 ? 1 : soft(part(at, item.from - 80, item.from + 360));
       const next = PARTS[i + 1];
-      const go = next ? soft(part(at, next.from - 40, next.from + 260)) : 0;
+      const go = next ? soft(part(at, next.from - 80, next.from + 360)) : 0;
       el.style.opacity = seen(part(come, 0.5, 1) * (1 - part(go, 0, 0.5)));
       el.style.transform = `translateY(${(1 - come) * 36 - go * 36}px)`;
     });
@@ -109,17 +109,22 @@ export default function PlanStage() {
   );
 }
 
+/* The page is stored in six pieces, because one very tall picture makes phones stutter */
 function Page({ file, alt = "" }: { file: string; alt?: string }) {
   return (
-    <Image
-      src={`${DIR}/${file}.webp`}
-      alt={alt}
-      width={900}
-      height={6923}
-      sizes="(min-width: 768px) 38vw, 100vw"
-      loading="eager"
-      unoptimized
-      className="w-full"
-    />
+    <div>
+      {[1, 2, 3, 4, 5, 6].map((n) => (
+        <Image
+          key={n}
+          src={`${DIR}/${file}-${n}.webp`}
+          alt={n === 1 ? alt : ""}
+          width={780}
+          height={1000}
+          loading="eager"
+          unoptimized
+          className="-mb-px w-full"
+        />
+      ))}
+    </div>
   );
 }
