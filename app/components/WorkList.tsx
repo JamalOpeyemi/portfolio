@@ -53,7 +53,7 @@ export default function WorkList() {
               <span className="font-mono text-sm text-foreground/50">
                 {project.id}
               </span>
-              <span className="text-5xl font-bold tracking-tight transition-all duration-300 group-hover:translate-x-4 group-hover:text-accent md:text-7xl">
+              <span className="text-[clamp(2.25rem,12vw,3rem)] font-bold tracking-tight transition-all duration-300 group-hover:translate-x-4 group-hover:text-accent md:text-7xl">
                 <FlipText text={project.title} />
               </span>
               <span className="hidden font-mono text-xs uppercase tracking-widest text-foreground/60 lg:block">

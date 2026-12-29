@@ -12,11 +12,24 @@ export type Project = {
 };
 
 // Shown in this order on Home and Work. "Next project" follows it too.
-// Still to come at the top: All Experience, then Elite Z Max.
+// Still to come, second in the list: Elite Z Max.
 export const projects: Project[] = [
   {
-    slug: "goalguide",
+    slug: "all-experience",
     id: "01",
+    title: "All Experience",
+    type: "Agency / Brand + Website",
+    year: "2026",
+    role: "Founder, brand and website designer",
+    timeline: "",
+    tools: "Figma, Astro, TypeScript, Claude",
+    summary:
+      "ALLXPR is my design agency. This is how its name, look and website were made.",
+    image: "/work/all-experience/x-wide.webp",
+  },
+  {
+    slug: "goalguide",
+    id: "02",
     title: "GoalGuide",
     type: "Mobile App / UX/UI Design",
     year: "2024 · redesigned 2026",
@@ -29,7 +42,7 @@ export const projects: Project[] = [
   },
   {
     slug: "elysian",
-    id: "02",
+    id: "03",
     title: "Elysian",
     type: "E-commerce / UX/UI + Development",
     year: "2026",
