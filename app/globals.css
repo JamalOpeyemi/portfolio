@@ -128,3 +128,14 @@ html.has-custom-cursor * {
   background: #2c1a0e;
   color: #f5f0e8;
 }
+
+/* ALLXPR has no brand colour, only light */
+.theme-allxpr {
+  --background: #0a0a0b;
+  --surface: #121214;
+  --line: #2a2b2f;
+  --foreground: #f0f2f5;
+  --accent: #c7ccd6;
+  background: var(--background);
+  color: var(--foreground);
+}
