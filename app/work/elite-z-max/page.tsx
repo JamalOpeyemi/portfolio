@@ -97,8 +97,8 @@ export default function EliteZMaxPage() {
         {/* The start */}
         <div className="pb-28 pt-12 md:pb-44 md:pt-24">
           <Words label="The start" title={<>Known by referral. <Sand>Nowhere to look up.</Sand></>}>
-            She has sold sand, granite, cement and blocks for almost 20 years, with no logo, no website and no
-            business email. If nobody told you about her, you couldn’t find her.
+            They have sold sand, granite, cement and blocks for almost 20 years, with no logo, no website and no
+            business email. If nobody told you about them, you couldn’t find them.
           </Words>
         </div>
 
@@ -107,7 +107,7 @@ export default function EliteZMaxPage() {
           <div className="px-6 md:px-16">
             <p className="font-mono text-sm uppercase tracking-widest">The promise</p>
             <h2 className="mb-14 mt-6 max-w-3xl text-2xl font-semibold leading-tight tracking-tight md:mb-20 md:text-5xl">
-              She told me her customers worry about two things.
+              They told me their customers worry about two things.
             </h2>
             <PromiseWords />
             <p className="mt-14 max-w-2xl text-lg leading-relaxed md:mt-20 md:text-2xl md:leading-snug">
@@ -203,7 +203,7 @@ export default function EliteZMaxPage() {
           </p>
           <BeforeAfter />
           <p className="px-6 pt-5 font-mono text-xs uppercase tracking-widest text-foreground/65 md:px-16">
-            Stock photo, until her own are taken
+            Stock photo, until their own are taken
           </p>
         </div>
 
@@ -227,7 +227,7 @@ export default function EliteZMaxPage() {
         <div className="grid items-center gap-14 py-28 md:grid-cols-[1.35fr_1fr] md:gap-0 md:py-44">
           <div>
             <Words small label="The assistant" title={<>It can count. <Sand>It can’t make up a price.</Sand></>}>
-              She answers every enquiry herself. Now a chat helps people first. Fixed rules do every
+              They answered every enquiry themselves. Now a chat helps people first. Fixed rules do every
               sum, and the AI never sees a price.
             </Words>
             <p className="mt-6 max-w-2xl px-6 text-lg leading-relaxed text-foreground/85 md:px-16 md:text-2xl md:leading-snug">

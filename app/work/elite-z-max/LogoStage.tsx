@@ -213,8 +213,8 @@ export default function LogoStage() {
 function Meaning() {
   return (
     <>
-      The block is what she makes.{" "}
-      <span className="text-accent">The joint is what her customers build.</span>
+      The block is what they make.{" "}
+      <span className="text-accent">The joint is what their customers build.</span>
     </>
   );
 }
