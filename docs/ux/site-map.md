@@ -4,7 +4,7 @@ Documented from the live site and the code on 28 Dec 2026. Drawn after the site 
 
 - **Home** `/`: hero (name, Resume, See work), selected work (all five projects), story, open invitation
   - **Work** `/work`: project list, open invitation
-    - 01 Elysian `/work/elysian` (links out to the live demo)
+    - 01 Elysian `/work/elysian` (links out to the live store)
     - 02 Mimar Tech `/work/mimar-tech`
     - 03 ParqOS `/work/parqos`
     - 04 This Site `/work/this-site` (links back to Home)
