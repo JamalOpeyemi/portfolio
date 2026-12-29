@@ -46,7 +46,7 @@ export const projects: Project[] = [
     type: "Mobile App / UX/UI Design",
     year: "2024 · redesigned 2026",
     role: "UX/UI Designer (solo)",
-    timeline: "8 weeks",
+    timeline: "",
     tools: "Figma",
     summary:
       "A savings app that turns “I want to save for something” into a plan that runs itself, told as one journey from the first tap to a goal reached.",

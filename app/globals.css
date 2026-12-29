@@ -150,3 +150,29 @@ html.has-custom-cursor * {
   background: var(--background);
   color: var(--foreground);
 }
+
+/* GoalGuide: the app's own blue, white and ink */
+.theme-goalguide {
+  --background: #f6f7fb;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --foreground: #0f172a;
+  --accent: #2457e6;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* The opening ring fills once, then stops short, like the goals it is about */
+@keyframes gg-stops {
+  from {
+    stroke-dasharray: 0.01 100;
+  }
+}
+.gg-stops {
+  animation: gg-stops 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gg-stops {
+    animation: none;
+  }
+}
