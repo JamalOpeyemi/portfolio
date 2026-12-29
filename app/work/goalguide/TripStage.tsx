@@ -1,6 +1,6 @@
 "use client";
 
-/* The big moment: Amira's whole trip in one phone, inside one ring.
+/* The big moment: Henry's whole trip in one phone, inside one ring.
    The stage stays still while you scroll. The ring fills, a bad day comes,
    the ring holds, then it closes and everything turns green. */
 
@@ -10,7 +10,7 @@ import Image from "next/image";
 const DIR = "/work/goalguide";
 
 // SPEED SETTING: how much scrolling the moment takes. Bigger number = slower.
-const LENGTH = "h-[560svh]";
+const LENGTH = "h-[680svh]";
 
 // Each screen, and the point in the scroll (0 to 1) where it appears
 const SCREENS = [
@@ -21,11 +21,16 @@ const SCREENS = [
   { file: "money-added", at: 0.57 },
   { file: "budget-nudge", at: 0.68 },
   { file: "goal-almost", at: 0.83 },
-  { file: "goal-reached", at: 0.905 },
+  { file: "goal-reached", at: 0.915, melt: true },
 ];
 
+// SPEED SETTING: how slowly one screen gives way to the next. Bigger = slower.
+const EASE = 0.032;
+// SPEED SETTING: how softly everything follows your scroll, in seconds.
+const FOLLOW = 0.2;
+
 const LINES = [
-  { at: 0, when: "Day 1", text: "Amira wants $2,000 for a trip to Paris." },
+  { at: 0, when: "Day 1", text: "Henry wants $2,000 for a trip to Paris." },
   { at: 0.15, when: "Set once", text: "Auto-save does the remembering." },
   { at: 0.29, when: "Months go by", text: "No willpower needed. The ring just fills." },
   { at: 0.48, when: "Over halfway", text: "Got a little extra? Add it any time." },
@@ -39,13 +44,13 @@ const MONEY = [
   [0.46, 1240],
   [0.57, 1240],
   [0.62, 1290],
-  [0.84, 1290],
+  [0.8, 1290],
   [0.91, 2000],
 ];
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const part = (u: number, a: number, b: number) => clamp((u - a) / (b - a));
-const soft = (x: number) => x * x * (3 - 2 * x);
+const soft = (x: number) => x * x * x * (x * (6 * x - 15) + 10);
 // Never quite zero: the browser then prepares each layer before it is needed
 const seen = (v: number) => String(Math.max(0.001, v));
 
@@ -105,21 +110,28 @@ export default function TripStage() {
     }
 
     // Shows the current item of a list, easing between neighbours both ways
-    function pick(box: HTMLElement, list: { at: number }[], cover: boolean) {
+    function pick(box: HTMLElement, list: { at: number; melt?: boolean }[], cover: boolean) {
       list.forEach((item, i) => {
         const el = box.children[i] as HTMLElement;
-        const come = i === 0 ? 1 : soft(part(p, item.at - 0.012, item.at + 0.012));
+        const come = i === 0 ? 1 : soft(part(p, item.at - EASE, item.at + EASE));
         const next = list[i + 1];
-        const go = next ? soft(part(p, next.at - 0.012, next.at + 0.012)) : 0;
-        // Screens slide up over the one before. Words swap places.
-        el.style.opacity = seen(cover ? come : clamp(come * 2 - 1) * (1 - clamp(go * 2)));
-        el.style.transform = `translateY(${cover ? (1 - come) * 6 : (1 - come) * 30 - go * 30}${cover ? "%" : "px"})`;
+        const go = next ? soft(part(p, next.at - EASE, next.at + EASE)) : 0;
+        if (cover) {
+          // The new screen rises over the old one, which sinks back behind it
+          // (the last one is the same screen turning green, so it melts in place)
+          el.style.opacity = item.melt ? seen(come) : "1";
+          el.style.transform = `translateY(${item.melt ? 0 : (1 - come) * 101}%) scale(${next?.melt ? 1 : 1 - go * 0.08})`;
+        } else {
+          // Words swap places
+          el.style.opacity = seen(clamp(come * 2 - 1) * (1 - clamp(go * 2)));
+          el.style.transform = `translateY(${(1 - come) * 44 - go * 44}px)`;
+        }
       });
     }
 
     function show() {
       const money = saved(p);
-      const k = soft(part(p, 0.895, 0.93));
+      const k = soft(part(p, 0.885, 0.955));
       ring(money / 2000, k);
       amount.current!.textContent = "$" + Math.round(money).toLocaleString("en-US");
       green.current!.style.opacity = seen(k);
@@ -138,7 +150,7 @@ export default function TripStage() {
       const step = before ? Math.min(0.05, (now - before) / 1000) : 1 / 60;
       const to = goal();
       const was = p;
-      p = Math.abs(to - p) < 0.0004 ? to : p + (to - p) * (1 - Math.exp(-step / 0.09));
+      p = Math.abs(to - p) < 0.0004 ? to : p + (to - p) * (1 - Math.exp(-step / FOLLOW));
       if (p !== was) show();
       if (p !== to) {
         before = now;
@@ -165,7 +177,7 @@ export default function TripStage() {
       <div ref={track} className={`relative ${LENGTH} motion-reduce:hidden`}>
         <div className="sr-only">
           <p>
-            One phone shows Amira&rsquo;s whole trip while a ring around it fills from $0 to $2,000.
+            One phone shows Henry&rsquo;s whole trip while a ring around it fills from $0 to $2,000.
           </p>
           <ol>
             {LINES.map((l) => (
@@ -217,12 +229,13 @@ export default function TripStage() {
             />
             <div
               ref={screens}
-              className="relative aspect-[750/1624] overflow-hidden rounded-[11%/5%] bg-white shadow-[0_0_0_6px_#0f172a,0_30px_60px_-20px_rgba(15,23,42,0.5)]"
+              className="relative aspect-[750/1624] overflow-hidden rounded-[11%/5%] bg-[#0f172a] shadow-[0_0_0_6px_#0f172a,0_30px_60px_-20px_rgba(15,23,42,0.5)]"
             >
               {SCREENS.map((s, i) => (
                 <div
                   key={s.file}
-                  className={`absolute inset-0 will-change-[opacity,transform] ${i ? "opacity-0" : ""}`}
+                  className="absolute inset-0 overflow-hidden rounded-[11%/5%] will-change-[opacity,transform]"
+                  style={{ transform: i ? "translateY(101%)" : undefined }}
                 >
                   <Image src={`${DIR}/${s.file}.webp`} alt="" fill loading="eager" sizes="(min-width: 768px) 24vw, 66vw" className="object-cover" />
                 </div>

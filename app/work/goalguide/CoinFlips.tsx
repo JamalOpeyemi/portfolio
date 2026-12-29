@@ -49,8 +49,8 @@ export default function CoinFlips() {
               className="block w-full cursor-pointer rounded-[11%/5%] [perspective:1400px] focus-visible:outline-3 focus-visible:outline-offset-8 focus-visible:outline-[#2457e6]"
             >
               <span
-                className="relative block aspect-[750/1624] transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] [transform-style:preserve-3d]"
-                style={{ transform: `rotateY(${turned[i] ? 180 : 0}deg)`, transitionDelay: `${i * 110}ms` }}
+                className="relative block aspect-[750/1624] transition-transform duration-[1500ms] ease-[cubic-bezier(0.6,0,0.15,1)] will-change-transform [transform-style:preserve-3d]"
+                style={{ transform: `rotateY(${turned[i] ? 180 : 0}deg)`, transitionDelay: `${i * 180}ms` }}
               >
                 <Side file={pair.old} />
                 <Side file={pair.now} back />

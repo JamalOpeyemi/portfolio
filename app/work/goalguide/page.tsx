@@ -6,6 +6,7 @@ import { projects } from "../../data/projects";
 import CaseEnding from "../../components/CaseEnding";
 import CoinFlips from "./CoinFlips";
 import TripStage from "./TripStage";
+import UserFlow from "./UserFlow";
 
 // GoalGuide's own interface font, loaded on this page only
 const inter = Inter({ subsets: ["latin"], display: "swap" });
@@ -25,6 +26,19 @@ const facts = [
   ["Role", "UX/UI designer, working alone"],
   ["Work", "Research, testing, design, prototype"],
   ["Tools", "Figma"],
+];
+
+const personas = [
+  {
+    name: "Henry",
+    who: "24, final-year student and intern",
+    wants: "Wants to budget properly and finally save enough to travel.",
+  },
+  {
+    name: "Elliot",
+    who: "44, line cook, studying data analytics",
+    wants: "Wants to cut food and transport costs while juggling work, a bootcamp and family.",
+  },
 ];
 
 export default function GoalGuidePage() {
@@ -95,6 +109,22 @@ export default function GoalGuidePage() {
           </Words>
         </div>
 
+        {/* Who it is for */}
+        <div className="bg-white py-28 md:py-44">
+          <Words title="Two people I designed for." />
+          <div className="mt-16 grid gap-20 px-6 md:mt-24 md:grid-cols-2 md:gap-[6vw] md:px-16">
+            {personas.map((p) => (
+              <div key={p.name}>
+                <h3 className="text-[24vw] font-bold leading-[0.85] tracking-[-0.07em] text-[#2457e6] md:text-[14vw]">
+                  {p.name}
+                </h3>
+                <p className="mt-6 text-xl font-semibold leading-snug tracking-tight md:mt-9 md:text-3xl">{p.who}</p>
+                <p className="mt-3 max-w-md text-lg leading-relaxed text-[#42506a] md:text-xl">{p.wants}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Shaping it */}
         <div className="md:grid md:grid-cols-2 md:items-stretch">
           <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[100svh]">
@@ -126,6 +156,16 @@ export default function GoalGuidePage() {
           </Words>
           <div className="mt-14 md:mt-20">
             <CoinFlips />
+          </div>
+        </div>
+
+        {/* The user flow */}
+        <div className="bg-white py-28 md:py-44">
+          <Words title="One line from welcome to goal reached.">
+            Everything else joins it, or leaves it, where it happens.
+          </Words>
+          <div className="mt-14 px-6 md:mt-24 md:px-16">
+            <UserFlow />
           </div>
         </div>
 
@@ -186,22 +226,24 @@ function Words({
   onBlue,
 }: {
   title: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   small?: boolean;
   onBlue?: boolean;
 }) {
   return (
     <div className="px-6 md:px-16">
       <h2
-        className={`max-w-[15ch] text-[2.9rem] font-bold leading-[0.98] tracking-[-0.05em] ${small ? "md:text-6xl" : "md:text-[7vw]"}`}
+        className={`max-w-[15ch] text-balance text-[2.9rem] font-bold leading-[0.98] tracking-[-0.05em] ${small ? "md:text-6xl" : "md:text-[7vw]"}`}
       >
         {title}
       </h2>
-      <p
+      {children && (
+        <p
         className={`mt-6 max-w-2xl text-lg leading-relaxed md:mt-8 md:text-2xl md:leading-snug ${onBlue ? "" : "text-[#42506a]"}`}
       >
         {children}
-      </p>
+        </p>
+      )}
     </div>
   );
 }
