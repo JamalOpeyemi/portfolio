@@ -11,7 +11,9 @@ const DIR = "/work/elite-z-max";
 const MARKS = Array.from({ length: 15 }, (_, i) => `${DIR}/marks/${String(i + 1).padStart(2, "0")}.webp`);
 
 // SPEED SETTING: how much scrolling the moment takes. Bigger number = slower.
-const LENGTH = "h-[460svh]";
+const LENGTH = "h-[620svh]";
+// SPEED SETTING: how softly everything follows your scroll, in seconds.
+const FOLLOW = 0.2;
 
 // Where the block sits inside each granite picture, as a share of the picture
 const BLOCK = {
@@ -21,7 +23,7 @@ const BLOCK = {
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const part = (u: number, a: number, b: number) => clamp((u - a) / (b - a));
-const soft = (x: number) => x * x * (3 - 2 * x);
+const soft = (x: number) => x * x * x * (x * (6 * x - 15) + 10);
 // Never quite zero: the browser then prepares each layer before it is needed
 const seen = (v: number) => String(Math.max(0.001, v));
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -53,21 +55,26 @@ export default function LogoStage() {
 
     function show() {
       // 1. The turned-down logos, one at a time
-      const n = Math.min(14, Math.floor(part(p, 0.02, 0.46) * 15));
+      const at = part(p, 0.02, 0.46) * 14;
+      const n = Math.round(at);
+      [...marks.current!.children].forEach((m, i) => {
+        // Each one holds, then melts into the next while easing forward
+        const off = at - i;
+        const el = m as HTMLElement;
+        el.style.opacity = seen(1 - soft(part(Math.abs(off), 0.28, 0.62)));
+        el.style.transform = `scale(${1 + Math.max(-1, Math.min(1, off)) * 0.09})`;
+      });
       if (n !== shown) {
         shown = n;
-        [...marks.current!.children].forEach((m, i) => {
-          (m as HTMLElement).style.opacity = i === n ? "1" : "0";
-        });
         number.current!.textContent = String(n + 1);
       }
-      const away = 1 - soft(part(p, 0.46, 0.5));
+      const away = 1 - soft(part(p, 0.46, 0.52));
       marks.current!.style.opacity = String(away);
       count.current!.style.opacity = String(away);
 
       // 2. One block, then the cut
-      const arrive = soft(part(p, 0.49, 0.55));
-      const real = soft(part(p, 0.77, 0.85));
+      const arrive = soft(part(p, 0.48, 0.57));
+      const real = soft(part(p, 0.79, 0.89));
 
       // Sand fills the cut and the block turns to stone colour
       const fill = soft(part(p, 0.69, 0.76));
@@ -82,7 +89,7 @@ export default function LogoStage() {
         );
 
       // 3. The flat logo travels to where the granite one stands, and becomes it
-      const go = soft(part(p, 0.7, 0.8));
+      const go = soft(part(p, 0.69, 0.82));
       const W = S.clientWidth;
       const H = S.clientHeight;
       const k = wide.matches ? BLOCK.wide : BLOCK.phone;
@@ -91,12 +98,12 @@ export default function LogoStage() {
       const size = block.current!.offsetWidth;
       const x = go * ((W - w) / 2 + k.x * w - W / 2);
       const y = go * ((H - h) / 2 + k.y * h - H / 2);
-      const s = mix(1, (k.w * w) / size, go) * mix(0.86, 1, arrive);
+      const s = mix(1, (k.w * w) / size, go) * mix(0.74, 1, arrive);
       block.current!.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${s})`;
       block.current!.style.opacity = seen(arrive * (1 - real));
       one.current!.style.opacity = seen(soft(part(p, 0.54, 0.6)) * (1 - soft(part(p, 0.72, 0.77))));
       granite.current!.style.opacity = seen(real);
-      meaning.current!.style.opacity = seen(soft(part(p, 0.84, 0.92)));
+      meaning.current!.style.opacity = seen(soft(part(p, 0.86, 0.95)));
     }
 
     const goal = () =>
@@ -109,7 +116,7 @@ export default function LogoStage() {
       const step = before ? Math.min(0.05, (now - before) / 1000) : 1 / 60;
       const to = goal();
       const was = p;
-      p = Math.abs(to - p) < 0.0004 ? to : p + (to - p) * (1 - Math.exp(-step / 0.09));
+      p = Math.abs(to - p) < 0.0004 ? to : p + (to - p) * (1 - Math.exp(-step / FOLLOW));
       if (p !== was) show();
       if (p !== to) {
         before = now;
@@ -122,6 +129,8 @@ export default function LogoStage() {
 
     p = goal();
     show();
+    // Unpack every logo early, so none appears late
+    marks.current!.querySelectorAll("img").forEach((img) => img.decode().catch(() => {}));
     const size = new ResizeObserver(show);
     size.observe(S);
     addEventListener("scroll", wake, { passive: true });
@@ -155,8 +164,8 @@ export default function LogoStage() {
                   key={src}
                   src={src}
                   alt=""
-                  className="absolute inset-0 h-full w-full object-contain"
-                  style={{ opacity: i === 0 ? 1 : 0 }}
+                  className="absolute inset-0 h-full w-full object-contain will-change-[opacity,transform]"
+                  style={{ opacity: i === 0 ? 1 : 0.001 }}
                 />
               ))}
             </div>
