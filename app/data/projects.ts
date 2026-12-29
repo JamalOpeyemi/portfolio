@@ -62,7 +62,7 @@ export const projects: Project[] = [
     timeline: "",
     tools: "Framer, Next.js, TypeScript, Tailwind CSS, Motion, Shopify Storefront API",
     summary:
-      "A concept online store for a home fragrance brand that sold through Instagram DMs, designed and built from first sketch to a site scoring 97 and 96 on mobile PageSpeed.",
+      "An online store for a home fragrance brand that sold through Instagram DMs, designed and built from first sketch to a site scoring 97 and 96 on mobile PageSpeed.",
     image: "/work/elysian/hero.png",
   },
 ];

@@ -17,14 +17,14 @@ const dmsans = DM_Sans({ subsets: ["latin"], variable: "--font-dmsans", display:
 export const metadata: Metadata = {
   title: "Elysian",
   description:
-    "Elysian sold home fragrance through Instagram messages. A concept store, designed and built so buying feels easy.",
+    "Elysian sold home fragrance through Instagram messages. An online store, designed and built so buying feels easy.",
 };
 
 const DIR = "/work/elysian";
 const STORE = "https://elysian-self.vercel.app/";
 
 const facts = [
-  ["Project", "Online store, concept"],
+  ["Project", "Online store"],
   ["Role", "UX/UI design and build"],
   ["Work", "Personas, sitemap, wireframes, design, code"],
   ["Tools", "Framer, Next.js, AI as an assistant"],
@@ -229,8 +229,7 @@ export default function ElysianPage() {
         {/* The store */}
         <div className="bg-[#2c1a0e] py-28 text-[#f5f0e8] md:py-44">
           <Words title="Now, set the mood yourself.">
-            The whole store is a clickable demo. The checkout takes no payment, and the photos and reviews
-            are placeholders.
+            Walk through the whole store, from the first scent to the checkout.
           </Words>
           <div className="mt-10 px-6 md:mt-12 md:px-16">
             <a
