@@ -23,7 +23,6 @@ const facts = [
   ["Role", "Founder, brand and website designer"],
   ["Made", "Name, logo, design system, website"],
   ["Tools", "Figma, Astro, TypeScript, Claude"],
-  ["Year", "2026"],
   ["Status", "Live"],
 ];
 
@@ -91,7 +90,7 @@ export default function AllExperiencePage() {
         </section>
 
         <section className="px-6 pb-20 md:px-16 md:pb-28">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 md:grid-cols-5">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 md:grid-cols-4">
             {facts.map(([label, value]) => (
               <div key={label}>
                 <dt className="font-mono text-xs uppercase tracking-widest text-foreground/60">{label}</dt>
@@ -103,9 +102,8 @@ export default function AllExperiencePage() {
 
         {/* The start */}
         <Words label="The start" title={<>An idea. <Soft>No name.</Soft></>}>
-          On 11 December I wanted an agency for the things I already do: design, branding, websites
-          and apps, with AI built in. It had no name, no logo and no pages. Three days later I knew how it
-          should feel: very premium, like something from the future.
+          I wanted an agency for the things I already do: design, branding, websites
+          and apps, with AI built in. It had no name, no logo and no pages. Soon I knew how it should feel: very premium, like something from the future.
         </Words>
 
         {/* The name */}
@@ -126,8 +124,8 @@ export default function AllExperiencePage() {
         {/* The colour */}
         <div className="pt-28 md:pt-44">
           <Words label="The colour" title={<>I picked blue. Then I let it <Soft>go.</Soft></>}>
-            The moodboard had three colours to choose from. I leaned towards blue, but asked
-            to see more. The answer was no colour at all. Just light.
+            The moodboard had three colours to choose from. I leaned towards blue, but
+            wanted to see more. The answer was no colour at all. Just light.
           </Words>
           <div className="mt-14 md:mt-20">
             <ColourBands />
@@ -145,7 +143,7 @@ export default function AllExperiencePage() {
         {/* The logo */}
         <div className="pt-28 md:pt-44">
           <Words label="The logo" title={<>An X that holds <Soft>light.</Soft></>}>
-            I chose the thin, wide letters, then had them redrawn until every gap looked even. The X
+            I chose the thin, wide letters, then refined them until every gap looked even. The X
             opens in the middle, and a point of light sits in the gap. That X became the whole website.
           </Words>
           <div className="mt-14 md:mt-20">
@@ -177,7 +175,7 @@ export default function AllExperiencePage() {
         {/* The layouts */}
         <div className="pt-28 md:pt-44">
           <Words label="The layout" title={<>One page, three <Soft>ways.</Soft></>}>
-            I had Home drawn three ways in plain grey, on a phone first. I chose Cinematic: one idea per
+            I explored Home three ways in plain grey, on a phone first. I chose Cinematic: one idea per
             screen.
           </Words>
           <div className="mt-14 grid gap-12 px-6 md:mt-20 md:grid-cols-3 md:gap-8 md:px-16">
@@ -246,7 +244,7 @@ export default function AllExperiencePage() {
         {/* The redo */}
         <div className="pt-28 md:pt-44">
           <Words label="The redo" title={<>Good idea. Not premium <Soft>enough.</Soft></>}>
-            On 22 December the first version was built. I still liked the idea, but the movement
+            I liked the idea of the first version, but the movement
             didn’t feel premium enough. So the X was rebuilt in real 3D. Now you start inside it.
           </Words>
           <div className="px-6 md:px-16">
@@ -287,18 +285,16 @@ export default function AllExperiencePage() {
 
         {/* AI */}
         <div className="pt-28 md:pt-44">
-          <Words label="Where AI helped" title={<>I made the decisions. AI helped me <Soft>build them.</Soft></>}>
-            I set the direction, chose the name, the logo and the look, and sent back what wasn’t good
-            enough. Claude, an AI assistant, drew options in Figma and wrote the code to my direction.
+          <Words label="How I worked" title={<>I set the direction. AI was my <Soft>assistant.</Soft></>}>
+            I set the design direction, chose the name, the logo and the look, and made every decision.
+            I used AI as an assistant, to explore options in Figma and write code to my direction.
           </Words>
         </div>
 
         {/* Where it stands */}
         <div className="py-28 md:py-44">
-          <Words label="Where it stands" title={<>It is live. It is also <Soft>new.</Soft></>}>
-            The site got its own address on 29 December. I have no results to share yet, and I would
-            rather say that than invent some. Next, I want to watch real visitors use it and fix what
-            slows them down.
+          <Words label="The live site" title={<>Now go and <Soft>see&nbsp;it.</Soft></>}>
+            The best way to understand it is to scroll it.
           </Words>
           <div className="mt-10 px-6 md:px-16">
             <a
