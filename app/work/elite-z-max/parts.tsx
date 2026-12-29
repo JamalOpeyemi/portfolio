@@ -32,9 +32,9 @@ function Flip({ from, to }: { from: string; to: string }) {
   return (
     <div ref={ref} className="h-[1.04em] overflow-hidden whitespace-nowrap">
       <div
-        className={`h-full transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none ${on ? "-translate-y-full" : ""}`}
+        className={`h-full transition-transform duration-[1300ms] ease-[cubic-bezier(0.6,0,0.15,1)] motion-reduce:transition-none ${on ? "-translate-y-full" : ""}`}
       >
-        <div className={`flex h-full items-center transition-opacity duration-500 ${on ? "opacity-0" : "opacity-50"}`}>{from}</div>
+        <div className={`flex h-full items-center transition-opacity duration-1000 ${on ? "opacity-0" : "opacity-50"}`}>{from}</div>
         <div className="flex h-full items-center">{to}</div>
       </div>
     </div>
