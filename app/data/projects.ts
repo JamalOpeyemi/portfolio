@@ -12,7 +12,6 @@ export type Project = {
 };
 
 // Shown in this order on Home and Work. "Next project" follows it too.
-// Still to come, second in the list: Elite Z Max.
 export const projects: Project[] = [
   {
     slug: "all-experience",
@@ -28,8 +27,21 @@ export const projects: Project[] = [
     image: "/work/all-experience/x-wide.webp",
   },
   {
-    slug: "goalguide",
+    slug: "elite-z-max",
     id: "02",
+    title: "Elite Z Max",
+    type: "Client / Brand + Website + AI",
+    year: "2026",
+    role: "Brand, website and AI assistant",
+    timeline: "",
+    tools: "Figma, Next.js, Sanity, Cloudflare, Claude",
+    summary:
+      "A building materials supplier in Lagos that people only found by referral. I gave it a promise, a brand, a website and an assistant.",
+    image: "/work/elite-z-max/block-wide.webp",
+  },
+  {
+    slug: "goalguide",
+    id: "03",
     title: "GoalGuide",
     type: "Mobile App / UX/UI Design",
     year: "2024 · redesigned 2026",
@@ -42,7 +54,7 @@ export const projects: Project[] = [
   },
   {
     slug: "elysian",
-    id: "03",
+    id: "04",
     title: "Elysian",
     type: "E-commerce / UX/UI + Development",
     year: "2026",

@@ -139,3 +139,14 @@ html.has-custom-cursor * {
   background: var(--background);
   color: var(--foreground);
 }
+
+/* Elite Z Max: granite and sand, the two things in almost every load */
+.theme-elitezmax {
+  --background: #141413;
+  --surface: #2a2a28;
+  --line: #3a3a36;
+  --foreground: #f4f0e8;
+  --accent: #d4b483;
+  background: var(--background);
+  color: var(--foreground);
+}
